@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohan M Gowda</title>
+<meta name="description" content="Rohan M Gowda: young coder, chess player and brick builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, confident, a 7th grader's own corner of the web
+   IDEA: a box of building bricks: each section snaps on like a new layer
+   PICTURE: a stepped tower of bricks with a chess knight standing on top
+   COLOUR and TYPE: brick red, sunny yellow, bright blue on white; Fredoka + Nunito
+   LAYOUT: poster hero, then bands for coding, chess (a playable board) and building */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13151c);--ink:light-dark(#1b1d24,#f2f2f5);--soft:light-dark(#5a5e6b,#b4b8c6);
+--red:#d8332a;--yel:#ffc928;--blue:#1e63c9;--grn:#2f9e55;
+--panel:light-dark(#f4f5f8,#1d2029);--line:light-dark(#e2e4ea,#2c303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,46px)}h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:12px;font:600 16px Fredoka,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Fredoka,sans-serif;text-decoration:none}
+.logo i{width:30px;height:22px;border-radius:5px;background:var(--red);position:relative;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.logo i::before,.logo i::after{content:"";position:absolute;top:-5px;width:9px;height:6px;border-radius:3px 3px 0 0;background:var(--red)}
+.logo i::before{left:4px}.logo i::after{right:4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700}
+.links a{text-decoration:none;padding:6px 0}.links a:hover{color:var(--red)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Rohan M Gowda</a>
+  <div class="links"><a href="#code">Code</a><a href="#chess">Chess</a><a href="#build">Build</a><a href="#hello">Say hi</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--yel);color:#1b1d24}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(48px,8vw,92px);margin-bottom:.25em}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:30ch;margin:0 0 26px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tag{font:600 16px Fredoka,sans-serif;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.btn.dark{background:#1b1d24;color:#fff}.btn.light{background:#fff;color:#1b1d24}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tower{width:100%;max-width:440px;justify-self:center;aspect-ratio:380/400}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.tower g.b{animation:drop .5s cubic-bezier(.3,1.4,.6,1) both}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.tower{max-width:300px;order:-1}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Hi, I'm Rohan.</h1>
+    <p>I'm a 7th grader who loves to code, play chess and build things out of bricks. This is my corner of the internet.</p>
+    <div class="tags"><span class="tag">Coder</span><span class="tag">Chess player · 1524</span><span class="tag">Brick builder</span></div>
+    <div class="cta">
+      <a class="btn dark" href="https://github.com/rohanmgowda14-stack">See my GitHub</a>
+      <a class="btn light" href="#chess">Play my chess puzzle</a>
+    </div>
+  </div>
+  <svg class="tower" id="tower" viewBox="0 0 380 400" role="img" aria-label="A tower of colorful building bricks with a chess knight on top"></svg>
+</div></header>
+
+<style>
+.code{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:19px;color:var(--soft);max-width:46ch}
+.term{background:#14161d;color:#e8e9ee;border-radius:16px;padding:0 0 20px;box-shadow:0 10px 0 var(--blue);font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}
+.term .bar{display:flex;gap:7px;padding:12px 16px;background:#20232c}
+.term .bar span{width:12px;height:12px;border-radius:50%}
+.term pre{margin:0;padding:16px 20px 0;overflow-x:auto}
+.k{color:#ff7a6e}.s{color:#ffd65a}.f{color:#6fb0ff}.c{color:#7d8394}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--panel);border-radius:16px;padding:20px 22px}
+.card p{margin:0;color:var(--soft)}
+.card a{font-weight:700;color:var(--blue)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band code" id="code"><div class="wrap two">
+  <div>
+    <h2>I love to code</h2>
+    <p class="lead">Coding feels like building with bricks, just with words. I start small, snap pieces together, and keep going until it works. This website is one of my projects.</p>
+    <div class="cards">
+      <div class="card"><h3>This website</h3><p>My personal homepage, hosted from my GitHub. <a href="https://github.com/rohanmgowda14-stack/rohanmgowda14-stack.github.io">View the code</a></p></div>
+      <div class="card"><h3>More coming soon</h3><p>New projects land on <a href="https://github.com/rohanmgowda14-stack">my GitHub</a> first.</p></div>
+    </div>
+  </div>
+  <div class="term" aria-label="A small code sample">
+    <div class="bar"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+<pre><span class="c">// about_me.js</span>
+<span class="k">const</span> rohan = {
+  grade: <span class="s">7</span>,
+  loves: [<span class="s">"coding"</span>, <span class="s">"chess"</span>, <span class="s">"building"</span>],
+  chessRating: <span class="s">1524</span>,
+};
+
+<span class="k">function</span> <span class="f">nextProject</span>() {
+  <span class="k">return</span> <span class="s">"something cool"</span>;
+}</pre>
+  </div>
+</div></section>
+
+<style>
+.chess{background:var(--blue);color:#fff}
+.chess .lead{color:#dbe6ff}
+.rating{display:flex;align-items:baseline;gap:14px;margin:6px 0 22px;flex-wrap:wrap}
+.rating b{font:700 clamp(64px,10vw,104px)/1 Fredoka,sans-serif;color:var(--yel)}
+.rating span{font-weight:700;color:#dbe6ff}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,460px);aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 10px 0 #0f3f86;justify-self:center}
+.sq{border:0;padding:0;font:clamp(22px,5vw,38px)/1 serif;display:grid;place-items:center;cursor:default;position:relative;color:#1b1d24}
+.sq.l{background:#f3e3c3}.sq.d{background:#b9874f}
+.sq.seen{background:#ffd65a}.sq.d.seen{background:#e9b52d}
+.sq.can{cursor:pointer}
+.sq.can::after{content:"";width:28%;height:28%;border-radius:50%;background:var(--red);opacity:.85}
+.sq.can:hover::after{transform:scale(1.25)}
+.stat{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px}
+.stat output{font:600 19px Fredoka,sans-serif}
+.btn.yel{background:var(--yel);color:#1b1d24}
+</style>
+<section class="band chess" id="chess"><div class="wrap two">
+  <div>
+    <h2>Chess is my favorite game</h2>
+    <div class="rating"><b>1524</b><span>my ChessKid rating</span></div>
+    <p class="lead">I like openings that get my pieces out fast and puzzles that make me think a few moves ahead. Try my favorite puzzle: the knight's tour. Move the knight like in chess and land on every square without stepping on one twice.</p>
+    <div class="stat"><output id="msg" aria-live="polite">Click a red dot to move.</output><button class="btn yel" id="reset">Start over</button></div>
+  </div>
+  <div class="board" id="board" role="grid" aria-label="Knight's tour board"></div>
+</div></section>
+
+<style>
+.build{background:var(--panel)}
+.studs{height:26px;background:radial-gradient(circle at 50% 60%,var(--red) 9px,transparent 10px) 0 0/40px 26px;margin:-1px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:28px}
+.tile{border-radius:16px;padding:24px;color:#fff;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18)}
+.tile p{margin:0;opacity:.95}
+.t1{background:var(--red)}.t2{background:var(--grn)}.t3{background:#1b1d24}
+.gal-head{margin:56px 0 18px}.gal-head h3{font-size:30px;margin:0 0 4px}.gal-head p{margin:0;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px;gap:16px}
+.shot{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.shot button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.shot button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;left:10px;bottom:10px;right:10px;pointer-events:none}
+.shot figcaption span{display:inline-block;background:#fff;color:#1b1d24;font:600 15px Fredoka,sans-serif;padding:5px 12px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.big{grid-column:span 2;grid-row:span 2}.tall{grid-row:span 2}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.big{grid-column:span 2;grid-row:span 2}}
+@media(max-width:460px){.gallery{grid-template-columns:1fr;grid-auto-rows:220px}.big,.tall{grid-column:auto;grid-row:span 1}.tall{grid-row:span 2}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:92vh}
+dialog.lb::backdrop{background:rgba(10,12,18,.88)}
+dialog.lb img{display:block;max-width:100%;max-height:80vh;border-radius:14px;margin:0 auto}
+dialog.lb p{color:#fff;text-align:center;font:600 18px Fredoka,sans-serif;margin:12px 0 0}
+.lb-bar{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.lb-bar button{min-width:44px;min-height:44px;border-radius:12px;border:0;background:#fff;color:#1b1d24;font:600 16px Fredoka,sans-serif;cursor:pointer;padding:0 16px}
+</style>
+<section class="band build" id="build"><div class="wrap">
+  <h2>I build with bricks</h2>
+  <p class="lead">Give me a pile of bricks and some time and I'll make something out of it. Building teaches the same things coding does: plan it, test it, fix it, build it again.</p>
+  <div class="grid3">
+    <div class="tile t1"><h3>Plan</h3><p>Sort the pieces and picture the finished build.</p></div>
+    <div class="tile t2"><h3>Build</h3><p>Snap it together one layer at a time.</p></div>
+    <div class="tile t3"><h3>Improve</h3><p>Take apart what wobbles and make it stronger.</p></div>
+  </div>
+  <div class="gal-head"><h3>Things I've built</h3><p>Tap a photo to see it bigger.</p></div>
+  <div class="gallery" id="gallery">
+    <figure class="shot big"><button data-i="0"><img src="images/mars-rover.jpg" alt="White Mars rover model with six wheels and a robot arm, next to a small helicopter" loading="lazy"></button><figcaption><span>Mars rover and helicopter</span></figcaption></figure>
+    <figure class="shot tall"><button data-i="1"><img src="images/puppy.jpg" alt="Tan brick-built puppy sitting on a sofa, wearing a teal collar" loading="lazy"></button><figcaption><span>Puppy</span></figcaption></figure>
+    <figure class="shot"><button data-i="2"><img src="images/f1-car.jpg" alt="Orange and black Formula 1 race car model" loading="lazy"></button><figcaption><span>F1 race car</span></figcaption></figure>
+    <figure class="shot"><button data-i="3"><img src="images/bronco-front.jpg" alt="Red off-road truck model with a roof rack and light bar" loading="lazy"></button><figcaption><span>Off-road truck</span></figcaption></figure>
+    <figure class="shot"><button data-i="4"><img src="images/bronco-side.jpg" alt="Side view of the red off-road truck with its door open" loading="lazy"></button><figcaption><span>Truck, door open</span></figcaption></figure>
+    <figure class="shot"><button data-i="5"><img src="images/spider-hero.jpg" alt="Small brick-built superhero figure next to a mini monster truck" loading="lazy"></button><figcaption><span>Hero and mini truck</span></figcaption></figure>
+  </div>
+  <dialog class="lb" id="lb" aria-label="Photo viewer">
+    <img id="lbImg" alt="">
+    <p id="lbCap"></p>
+    <div class="lb-bar"><button id="lbPrev" aria-label="Previous photo">‹ Prev</button><button id="lbClose">Close</button><button id="lbNext" aria-label="Next photo">Next ›</button></div>
+  </dialog>
+</div></section>
+
+<style>
+.hello{background:var(--red);color:#fff;text-align:center}
+.hello p{max-width:44ch;margin:0 auto 24px;font-size:19px}
+footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:15px}
+</style>
+<section class="band hello" id="hello"><div class="wrap">
+  <h2>Say hi</h2>
+  <p>The best place to see what I'm working on is my GitHub.</p>
+  <a class="btn light" href="https://github.com/rohanmgowda14-stack">github.com/rohanmgowda14-stack</a>
+</div></section>
+<footer>© <span id="yr">2026</span> Rohan M Gowda · Built brick by brick at rohanmgowda.com</footer>
+
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Brick tower
+  const C = {r:['#ef5146','#d8332a','#a8231c'], b:['#4d8ae6','#1e63c9','#154a99'], y:['#ffe06b','#ffc928','#d9a40c'], g:['#5cc27d','#2f9e55','#21753e']};
+  const u = 34, h = 40, d = 14, base = 360;
+  const rows = [
+    [[0,4,'r'],[4,4,'b']],
+    [[1,3,'g'],[4,3,'y']],
+    [[1.5,2,'b'],[3.5,3,'r']],
+    [[2.5,4,'y']],
+    [[3,3,'g']]
+  ];
+  let svg = '<ellipse cx="185" cy="372" rx="170" ry="14" fill="rgba(0,0,0,.14)"/>', n = 0;
+  rows.forEach((row, ri) => row.forEach(([sx, w, c]) => {
+    const x = 30 + sx * u, y = base - (ri + 1) * h, W = w * u, [lt, md, dk] = C[c];
+    let g = `<g class="b" style="animation-delay:${n++ * 0.09}s">`;
+    g += `<rect x="${x}" y="${y}" width="${W}" height="${h}" fill="${md}"/>`;
+    g += `<polygon points="${x+W},${y} ${x+W+d},${y-d} ${x+W+d},${y-d+h} ${x+W},${y+h}" fill="${dk}"/>`;
+    g += `<polygon points="${x},${y} ${x+W},${y} ${x+W+d},${y-d} ${x+d},${y-d}" fill="${lt}"/>`;
+    for (let i = 0; i < w; i++) {
+      const cx = x + u * i + u / 2 + d / 2, cy = y - d / 2;
+      g += `<rect x="${cx-9}" y="${cy-7}" width="18" height="7" fill="${md}"/><ellipse cx="${cx}" cy="${cy}" rx="9" ry="4" fill="${md}"/><ellipse cx="${cx}" cy="${cy-7}" rx="9" ry="4" fill="${lt}"/>`;
+    }
+    svg += g + '</g>';
+  }));
+  const topY = base - rows.length * h - d;
+  svg += `<g class="b" style="animation-delay:${n * 0.09 + 0.15}s"><text x="${30 + 4.5 * u + d / 2}" y="${topY - 4}" text-anchor="middle" font-size="110" font-family="'Segoe UI Symbol','DejaVu Sans',serif" fill="#1b1d24">♞︎</text></g>`;
+  document.getElementById('tower').innerHTML = svg;
+
+  // Knight's tour
+  const board = document.getElementById('board'), msg = document.getElementById('msg');
+  const J = [[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]];
+  let pos, seen;
+  const key = (r, c) => r * 8 + c;
+  const moves = (r, c) => J.map(([a, b]) => [r + a, c + b]).filter(([y, x]) => y >= 0 && y < 8 && x >= 0 && x < 8 && !seen.has(key(y, x)));
+  const files = 'abcdefgh';
+  function draw() {
+    const can = new Set(moves(...pos).map(([y, x]) => key(y, x)));
+    let html = '';
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const k = key(r, c), here = pos[0] === r && pos[1] === c;
+      const cls = ['sq', (r + c) % 2 ? 'd' : 'l', seen.has(k) && !here ? 'seen' : '', can.has(k) ? 'can' : ''].join(' ');
+      html += `<button class="${cls}" data-r="${r}" data-c="${c}" aria-label="${files[c]}${8 - r}${here ? ', knight' : can.has(k) ? ', can move here' : ''}"${can.has(k) ? '' : ' tabindex="-1"'}>${here ? '♞︎' : ''}</button>`;
+    }
+    board.innerHTML = html;
+    if (seen.size === 64) msg.textContent = 'You did it! All 64 squares. Grandmaster move!';
+    else if (!can.size) msg.textContent = `Stuck after ${seen.size} squares. Try again?`;
+    else msg.textContent = `${seen.size} of 64 squares visited`;
+  }
+  function reset() { pos = [7, 1]; seen = new Set([key(7, 1)]); draw(); msg.textContent = 'Click a red dot to move.'; }
+  board.addEventListener('click', e => {
+    const b = e.target.closest('.sq.can'); if (!b) return;
+    pos = [+b.dataset.r, +b.dataset.c]; seen.add(key(...pos)); draw();
+  });
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+
+  // Photo viewer
+  const shots = [...document.querySelectorAll('#gallery .shot')];
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  let cur = 0;
+  function show(i) {
+    cur = (i + shots.length) % shots.length;
+    const img = shots[cur].querySelector('img');
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    lbCap.textContent = shots[cur].querySelector('figcaption').textContent;
+  }
+  document.getElementById('gallery').addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    show(+b.dataset.i);
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  });
+  document.getElementById('lbPrev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(cur + 1));
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+}
+</script>
+</body>
+</html>

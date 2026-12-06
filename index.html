@@ -46,7 +46,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>Rohan M Gowda</a>
-  <div class="links"><a href="#code">Code</a><a href="#chess">Chess</a><a href="#build">Build</a><a href="#hello">Say hi</a></div>
+  <div class="links"><a href="#code">Code</a><a href="#chess">Chess</a><a href="#cubes">Cubes</a><a href="#build">Build</a><a href="#hello">Say hi</a></div>
 </div></nav>
 
 <style>
@@ -66,8 +66,8 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <h1>Hi, I'm Rohan.</h1>
-    <p>I'm a 7th grader who loves to code, play chess and build things out of bricks. This is my corner of the internet.</p>
-    <div class="tags"><span class="tag">Coder</span><span class="tag">Chess player · 1524</span><span class="tag">Brick builder</span></div>
+    <p>I'm a 7th grader who loves to code, play chess, solve puzzle cubes and build things out of bricks. This is my corner of the internet.</p>
+    <div class="tags"><span class="tag">Coder</span><span class="tag">Chess player · 1524</span><span class="tag">Cuber</span><span class="tag">Brick builder</span></div>
     <div class="cta">
       <a class="btn dark" href="https://github.com/rohanmgowda14-stack">See my GitHub</a>
       <a class="btn light" href="#chess">Play my chess puzzle</a>
@@ -105,7 +105,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 <pre><span class="c">// about_me.js</span>
 <span class="k">const</span> rohan = {
   grade: <span class="s">7</span>,
-  loves: [<span class="s">"coding"</span>, <span class="s">"chess"</span>, <span class="s">"building"</span>],
+  loves: [<span class="s">"coding"</span>, <span class="s">"chess"</span>, <span class="s">"cubes"</span>, <span class="s">"building"</span>],
   chessRating: <span class="s">1524</span>,
 };
 
@@ -140,6 +140,49 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
     <div class="stat"><output id="msg" aria-live="polite">Click a red dot to move.</output><button class="btn yel" id="reset">Start over</button></div>
   </div>
   <div class="board" id="board" role="grid" aria-label="Knight's tour board"></div>
+</div></section>
+
+<style>
+.cubes{background:#1b1d24;color:#f2f2f5}
+.cubes .lead{color:#c3c7d3}
+.puzzles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pz{margin:0;background:#252833;border-radius:18px;padding:18px 18px 16px;text-align:center}
+.pz svg{width:100%;max-width:220px;aspect-ratio:1;display:block;margin:0 auto 8px}
+.pz figcaption{font:600 18px Fredoka,sans-serif}
+.pz small{display:block;color:#a9aebd;font:14px Nunito,sans-serif;margin-top:2px}
+.solved{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.solved span{background:#2d3140;border-radius:999px;padding:6px 14px;font:600 15px Fredoka,sans-serif}
+.timer{margin-top:36px;background:#252833;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
+.timer h3{margin:0 0 6px}
+.scr{font:600 clamp(17px,2.2vw,22px)/1.5 Fredoka,sans-serif;color:var(--yel);word-spacing:6px;margin:0 0 14px}
+.time{font:700 clamp(52px,9vw,88px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.time.run{color:#5cc27d}
+.tbtns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.go{background:#2f9e55;color:#fff}.btn.ghost{background:#3a3f50;color:#fff}
+.best{color:#a9aebd;font-size:15px;margin-top:10px;text-align:right}
+@media(max-width:760px){.puzzles{grid-template-columns:minmax(0,1fr)}.pz{display:grid;grid-template-columns:110px 1fr;align-items:center;text-align:left;gap:14px}.pz svg{margin:0}.timer{grid-template-columns:1fr}.time,.best{text-align:left}}
+</style>
+<section class="band cubes" id="cubes"><div class="wrap">
+  <h2>I solve puzzle cubes</h2>
+  <p class="lead">Give me a scrambled puzzle and I'll solve it. I've solved everything from the 2x2 to triangle puzzles and mirror cubes, where every piece is the same color and you solve it by shape.</p>
+  <div class="puzzles">
+    <figure class="pz"><svg id="pz1" viewBox="0 0 200 200" role="img" aria-label="Drawing of a 2x2 cube"></svg><figcaption>2x2 cube<small>Small but tricky</small></figcaption></figure>
+    <figure class="pz"><svg id="pz2" viewBox="0 0 200 200" role="img" aria-label="Drawing of a triangle-shaped puzzle"></svg><figcaption>Triangle puzzle<small>Four faces, all triangles</small></figcaption></figure>
+    <figure class="pz"><svg id="pz3" viewBox="0 0 200 200" role="img" aria-label="Drawing of a silver mirror cube with uneven pieces"></svg><figcaption>Mirror cube<small>Solved by shape, not color</small></figcaption></figure>
+  </div>
+  <div class="solved" aria-label="Puzzles I've solved"><span>2x2</span><span>3x3</span><span>Triangle puzzle</span><span>Mirror cube</span><span>…and more</span></div>
+
+  <div class="timer">
+    <div>
+      <h3>Try it yourself: scramble and time</h3>
+      <p class="scr" id="scr" aria-live="polite"></p>
+      <div class="tbtns"><button class="btn go" id="tGo">Start</button><button class="btn ghost" id="tNew">New scramble</button></div>
+    </div>
+    <div>
+      <div class="time" id="tOut" aria-live="off">0.00</div>
+      <div class="best" id="tBest">Press Start or the space bar</div>
+    </div>
+  </div>
 </div></section>
 
 <style>
@@ -262,6 +305,79 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   });
   document.getElementById('reset').addEventListener('click', reset);
   reset();
+
+  // Puzzle drawings
+  const P = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+  function face(o, e1, e2, c1, c2, fill) {
+    let s = '';
+    for (let i = 0; i < c1.length - 1; i++) for (let j = 0; j < c2.length - 1; j++) {
+      const pt = (a, b) => P(o[0] + e1[0] * a + e2[0] * b, o[1] + e1[1] * a + e2[1] * b);
+      s += `<polygon points="${pt(c1[i], c2[j])} ${pt(c1[i+1], c2[j])} ${pt(c1[i+1], c2[j+1])} ${pt(c1[i], c2[j+1])}" fill="${fill(i, j)}" stroke="#14161d" stroke-width="3" stroke-linejoin="round"/>`;
+    }
+    return s;
+  }
+  function cube(el, cx, cy, s, cx1, cy1, cz, fills) {
+    const L = [-0.866 * s, -0.5 * s], R = [0.866 * s, -0.5 * s], D = [0, s];
+    document.getElementById(el).innerHTML =
+      `<ellipse cx="${cx}" cy="${cy + s + 12}" rx="${s * 0.95}" ry="10" fill="rgba(0,0,0,.35)"/>` +
+      face([cx, cy], L, R, cx1, cy1, fills[0]) + face([cx, cy], L, D, cx1, cz, fills[1]) + face([cx, cy], R, D, cy1, cz, fills[2]);
+  }
+  const half = [0, .5, 1];
+  const top2 = ['#ffffff', '#ffc928', '#ffffff', '#ffffff'], left2 = ['#2f9e55', '#2f9e55', '#d8332a', '#2f9e55'], right2 = ['#d8332a', '#1e63c9', '#d8332a', '#d8332a'];
+  cube('pz1', 100, 90, 70, half, half, half, [(i, j) => top2[i * 2 + j], (i, j) => left2[i * 2 + j], (i, j) => right2[i * 2 + j]]);
+  cube('pz3', 100, 90, 70, [0, .22, .7, 1], [0, .38, .82, 1], [0, .3, .62, 1], [(i, j) => ['#eef0f5', '#dfe3ea'][(i + j) % 2], (i, j) => ['#b9bfcc', '#a9b0be'][(i + j) % 2], (i, j) => ['#8b93a3', '#7c8494'][(i + j) % 2]]);
+  {
+    const A = [100, 22], s = 52, h = s * 0.866, col = ['#1e63c9', '#1e63c9', '#ffc928', '#1e63c9', '#1e63c9', '#1e63c9', '#2f9e55', '#1e63c9', '#1e63c9'];
+    let g = `<ellipse cx="100" cy="178" rx="84" ry="9" fill="rgba(0,0,0,.35)"/>`, k = 0;
+    g += `<polygon points="${P(100, 22)} ${P(178, 157)} ${P(182, 150)}" fill="#a8231c"/>`;
+    for (let r = 0; r < 3; r++) for (let t = 0; t < 2 * r + 1; t++) {
+      const q = Math.floor(t / 2), x0 = A[0] - r * s / 2 + q * s, y0 = A[1] + r * h;
+      const pts = t % 2 === 0 ? [[x0, y0], [x0 - s / 2, y0 + h], [x0 + s / 2, y0 + h]] : [[x0, y0], [x0 + s, y0], [x0 + s / 2, y0 + h]];
+      g += `<polygon points="${pts.map(p => P(p[0], p[1])).join(' ')}" fill="${col[k++]}" stroke="#14161d" stroke-width="3.5" stroke-linejoin="round"/>`;
+    }
+    document.getElementById('pz2').innerHTML = g;
+  }
+
+  // Scramble + timer
+  const scrEl = document.getElementById('scr'), tOut = document.getElementById('tOut'), tBest = document.getElementById('tBest'), tGo = document.getElementById('tGo');
+  const faces = ['R', 'L', 'U', 'D', 'F', 'B'], axis = { R: 0, L: 0, U: 1, D: 1, F: 2, B: 2 }, mods = ['', "'", '2'];
+  function scramble() {
+    const out = [];
+    while (out.length < 20) {
+      const f = faces[Math.floor(Math.random() * 6)], p = out[out.length - 1], pp = out[out.length - 2];
+      if (p && p[0] === f) continue;
+      if (p && pp && axis[p[0]] === axis[f] && axis[pp[0]] === axis[f]) continue;
+      out.push(f + mods[Math.floor(Math.random() * 3)]);
+    }
+    scrEl.textContent = out.join(' ');
+  }
+  let t0 = 0, raf = 0, running = false, best = null;
+  try { const b = parseFloat(localStorage.getItem('rg-best')); if (b > 0) best = b; } catch (e) {}
+  const fmt = ms => {
+    const s = ms / 1000;
+    return s >= 60 ? `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, '0')}` : s.toFixed(2);
+  };
+  const showBest = () => { tBest.textContent = best ? `Your best: ${fmt(best)}` : 'Press Start or the space bar'; };
+  function tick() { tOut.textContent = fmt(performance.now() - t0); raf = requestAnimationFrame(tick); }
+  function toggle() {
+    if (!running) {
+      running = true; t0 = performance.now(); tOut.classList.add('run'); tGo.textContent = 'Stop'; tick();
+    } else {
+      running = false; cancelAnimationFrame(raf); tOut.classList.remove('run'); tGo.textContent = 'Start';
+      const ms = performance.now() - t0; tOut.textContent = fmt(ms);
+      if (!best || ms < best) { best = ms; try { localStorage.setItem('rg-best', String(ms)); } catch (e) {} }
+      showBest(); scramble();
+    }
+  }
+  tGo.addEventListener('click', toggle);
+  document.getElementById('tNew').addEventListener('click', () => { if (!running) scramble(); });
+  document.addEventListener('keydown', e => {
+    if (e.code !== 'Space' || e.repeat) return;
+    const r = document.getElementById('cubes').getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight || e.target.closest('button,input,textarea,dialog')) return;
+    e.preventDefault(); toggle();
+  });
+  scramble(); showBest();
 
   // Photo viewer
   const shots = [...document.querySelectorAll('#gallery .shot')];
